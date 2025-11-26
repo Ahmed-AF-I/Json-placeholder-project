@@ -1,0 +1,79 @@
+/* General Styles */
+h1, h2, h3, h4, h5{
+    margin: 0px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(
+        45deg,
+        #000071,
+        #600000,
+        #2a0030,
+        #001840,
+        #4b004b,
+        #8b0000
+    );
+    background-size: 600% 600%;
+    animation: gradientMove 12s ease-in-out infinite;
+    font-family: system-ui, sans-serif;
+    min-height: 100vh;
+}
+
+@keyframes gradientMove {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+#content{
+    display: flex;
+}
+
+/* User Styles */
+.users-continer{
+    width: 30%;
+}
+
+#users{
+    width: 90%;
+    margin: 0 auto;
+    height: 100px;
+}
+
+#user{
+    background: white;
+    border-radius: 50px;
+    padding: 10px;
+    font-size: 20px;
+    padding-left: 20px;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+    margin-top: 15px;
+}
+#user.selected{
+    border: solid #ff6200 6px;
+}
+
+/* Postes Styles */
+#posts-continer{
+    margin-top: 15px;
+    width: 70%;
+    background-color: rgb(236, 236, 236);
+    padding: 20px 0px;
+}
+#posts{
+    width: 90%;
+    margin: 0 auto;
+}
+
+#post{
+    background-color: white;
+    border-radius: 10px;
+    font-size: 20px;
+    padding: 10px;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+    margin-top: 15px;
+
+}

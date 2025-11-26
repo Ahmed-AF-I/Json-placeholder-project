@@ -1,38 +1,37 @@
-function getPosts(userId){
-    let request = new XMLHttpRequest();
-    request.open("GET", "https://jsonplaceholder.typicode.com/posts?userId="+userId)
-    request.responseType = "json"
-    request.send()
-    request.onload = (() => {
-        if(request.status >= 200 && request.status < 300){
-            let posts = request.response
-            document.getElementById("posts").innerHTML = ""
-            for(post of posts){
-                let content = `
-                <div id="post">
-                    <h3>${post.title}</h3>
-                    <h4>${post.title}</h4>
-                </div>
-                `
-                document.getElementById("posts").innerHTML += content;
-            }
-        }else{
-            alert("error")
+function getPosts(userId) {
+    fetch("https://jsonplaceholder.typicode.com/posts?userId=" + userId)
+    .then(response => {
+        if (response.ok) {
+            return response.json()
+        }
+    })
+    .then(posts => {
+        document.getElementById("posts").innerHTML = ""
+        for (post of posts) {
+            let content = `
+            <div id="post">
+                <h3>${post.title}</h3>
+                <h4>${post.title}</h4>
+            </div>
+            `
+            document.getElementById("posts").innerHTML += content;
         }
     })
 }
 
-function getUsers(){
-    let request = new XMLHttpRequest();
-    request.open("GET", "https://jsonplaceholder.typicode.com/users")
-    request.responseType = "json"
-    request.send()
-    request.onload = (() => {
-        if(request.status >= 200 && request.status < 300){
-            let users = request.response
-
+function getUsers() {
+    return new Promise((resolve, reject) => {
+        fetch("https://jsonplaceholder.typicode.com/users")
+        .then(response => {
+            if (response.ok) {
+                return response.json()
+            }else{
+                reject("error with the user request")
+            }
+        })
+        .then(users => {
             document.getElementById("users").innerHTML = ""
-            for(user of users){
+            for (user of users) {
                 let content = `
                 <div id="user" onclick="userClicked(${user.id}, this)">
                     <h3>${user.name}</h3>
@@ -41,16 +40,12 @@ function getUsers(){
                 `
                 document.getElementById("users").innerHTML += content;
             }
-        }else{
-            alert("error")
-        }
-    })
+            resolve();
+        })
+    })   
 }
 
-getPosts(1);
-getUsers();
-
-function userClicked(id , element){
+function userClicked(id, element) {
     getPosts(id);
     let selectedElement = document.getElementsByClassName("selected")
     for (const element of selectedElement) {
@@ -58,3 +53,7 @@ function userClicked(id , element){
     }
     element.classList.add("selected");
 }
+
+getUsers()
+.then(()=>{getPosts(1);})
+.catch((error)=>{console.log(error)})
